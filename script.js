@@ -91,7 +91,19 @@ return (totalDuree/dureesParis.length);
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
-function nombreDeVolsParPilote() {}
+function nombreDeVolsParPilote() {
+    const parPilote = pilotes.map((pilote)=> {
+        const nbVols = vols.filter((vol)=>{
+            return vol.numPil === pilote.numPil 
+           }).length;
+           return { nomPil: pilote.nomPil, nbVols: nbVols };
+
+    })
+    return parPilote;
+        
+    }
+
+
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
