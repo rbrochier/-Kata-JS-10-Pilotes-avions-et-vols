@@ -47,9 +47,7 @@ function trouverAvion(numAvion) {
     return avion.numAvion === numAvion;
   });
   return avionNum4;
-  
 }
-
 
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
@@ -81,34 +79,44 @@ function dureeMoyenneVersParis() {
   const dureesParis = volsParis.map((vol) => {
     return dureeVol(vol);
   });
-let totalDuree= 0;
-for (const d of dureesParis) {
-  totalDuree = totalDuree + d;
-}
-return (totalDuree/dureesParis.length);
+  let totalDuree = 0;
+  for (const d of dureesParis) {
+    totalDuree = totalDuree + d;
+  }
+  return totalDuree / dureesParis.length;
 }
 
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
-    const parPilote = pilotes.map((pilote)=> {
-        const nbVols = vols.filter((vol)=>{
-            return vol.numPil === pilote.numPil 
-           }).length;
-           return { nomPil: pilote.nomPil, nbVols: nbVols };
-
-    })
-    return parPilote;
-        
-    }
-
-
+  const parPilote = pilotes.map((pilote) => {
+    const nbVols = vols.filter((vol) => {
+      return vol.numPil === pilote.numPil;
+    }).length;
+    return { nomPil: pilote.nomPil, nbVols: nbVols };
+  });
+  return parPilote;
+}
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
-function pilotesAvionsDeParis() {}
+function pilotesAvionsDeParis() {
+  let nomsPilotes = [];
+  for (const vol of vols) {
+    const avion = trouverAvion(vol.numAvion);
+    if (avion.loc === "Paris") {
+      const pilote = trouverPilote(vol.numPil);
+      if (!nomsPilotes.includes(pilote.nomPil)) {
+        nomsPilotes.push(pilote.nomPil);
+      }
+
+    }
+
+  }
+            return nomsPilotes;
+}
 
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
