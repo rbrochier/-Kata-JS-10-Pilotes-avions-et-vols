@@ -47,7 +47,9 @@ function trouverAvion(numAvion) {
     return avion.numAvion === numAvion;
   });
   return avionNum4;
+  
 }
+
 
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
@@ -55,23 +57,36 @@ function trouverAvion(numAvion) {
 
 function villesDepartPilotesNice() {
   const volsNice = vols.filter((vol) => {
-    const pilote = trouverPilote (vol.numPil)
+    const pilote = trouverPilote(vol.numPil);
     return pilote.adresse === "Nice";
-    });
-    
-    const departVols = volsNice.map((vol) =>{
-    return vol.villeDep;
- });
- return departVols;
-}
+  });
 
+  const departVols = volsNice.map((vol) => {
+    return vol.villeDep;
+  });
+  return departVols;
+}
 
 // TODO 5 — Question 4
 // a. dureeVol(vol) retourne la durée d'un vol, en heures.
 // b. dureeMoyenneVersParis() retourne le temps moyen d'un vol à destination de Paris.
-function dureeVol(vol) {}
-
-function dureeMoyenneVersParis() {}
+function dureeVol(vol) {
+  const dureeH = vol.heureAr - vol.heureDep;
+  return dureeH;
+}
+function dureeMoyenneVersParis() {
+  const volsParis = vols.filter((vol) => {
+    return vol.villeAr === "Paris";
+  });
+  const dureesParis = volsParis.map((vol) => {
+    return dureeVol(vol);
+  });
+let totalDuree= 0;
+for (const d of dureesParis) {
+  totalDuree = totalDuree + d;
+}
+return (totalDuree/dureesParis.length);
+}
 
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
@@ -111,6 +126,9 @@ console.table(pilotesAvionsDeParis());
 
 console.log("Question 7");
 console.table(nombreDeVolsParAvion());
+
+console.log(trouverPilote(3).nomPil);
+console.log(trouverAvion(4).nomAvion);
 
 // =====================================================
 // Questions de recul (réponds en commentaire ici)
