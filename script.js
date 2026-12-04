@@ -12,6 +12,10 @@
 // Les numéros des pilotes en service et les villes de départ de leurs vols.
 // Retourne un tableau d'objets { numPil, villeDep }.
 function pilotesEtVillesDepart() {
+    const tabPilote = vols.map((vol) => {
+        return {numPil: vol.numPil, villeDep: vol.villeDep}
+    });
+    return tabPilote
 
 }
 
