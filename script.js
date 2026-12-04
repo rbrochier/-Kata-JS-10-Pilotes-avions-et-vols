@@ -160,7 +160,15 @@ console.log(trouverAvion(4).nomAvion);
 
 // =====================================================
 // Questions de recul (réponds en commentaire ici)
-// 1.
-// 2.
-// 3.
+// 1. Non on n'a pas perdu le Concorde, il apparait toujours dans le tableau de resultats en JS.
+// Le .map renvoie déjà un tableau complet de 6 avions (peu importe si le concorde a fait 0 vol).
+// Le .filter vient après pour filtrer les vols pour chaque avion et faire le calcul pour chaque ligne du tableau renvoyé au début par le .map
+
+// 
+// 2. Pour moi le plus simple a ete la question 1, car il n'y avait qu'un seul tableau à retourner avec les éléments qu'on voulait.
+// Il n'y avait pas d'imbrication de fonction les unes dans les autres. C'était pareil pourn le SQL à mon sens, on allait chercher dès le début les informations qu'on voulait,
+// qui se trouvait dans la table vol. //
+// 3. Il faut aller chercher dans chacun des 9 vols les informations recherchées :  le numero de l'avion, le numero du pilote , puis aller dans le tableau pilotes, et faire encore chacune des ligne,
+// trouver le nom du pilote. Mais il faut d'abord faire chacune des lignes du tableau des vols.
+// On est dans le cas d'un petit tableau donc .includes fonctionne, mais il faudrait trouver une autre alternative si l'on avait un tableau de millions de lignes.
 // =====================================================
