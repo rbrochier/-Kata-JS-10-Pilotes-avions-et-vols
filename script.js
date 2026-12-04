@@ -111,18 +111,26 @@ function pilotesAvionsDeParis() {
       if (!nomsPilotes.includes(pilote.nomPil)) {
         nomsPilotes.push(pilote.nomPil);
       }
-
     }
-
   }
-            return nomsPilotes;
+  return nomsPilotes;
 }
 
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
-function nombreDeVolsParAvion() {}
+function nombreDeVolsParAvion() {
+      const parAvion = avions.map((avion) => {
+    const nbVols = vols.filter((vol) => {
+      return vol.numAvion === avion.numAvion;
+    }).length;
+    return { nomAvion: avion.nomAvion, nbVols: nbVols };
+  });
+  return parAvion;
+}
+
+
 
 // ---------- Affichages (ne pas modifier) ----------
 
