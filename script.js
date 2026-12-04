@@ -24,6 +24,15 @@ function pilotesEtVillesDepart() {
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
 function volsOsloParis() {
+    const volsOp = vols.filter((vol) => {
+        return vol.villeDep==='Oslo' 
+        && vol.villeAr==='Paris'
+        && vol.heureDep < 18;
+
+    
+    })
+
+    return volsOp;
 
 }
 
